@@ -31,6 +31,11 @@ BotBlockAPI api = new BotBlockAPI.Builder()
     .build(); // Create the BotBlockAPI instance
 ```
 
+### `addAuthToken(Site, String)`
+> **Required**: Yes (You have to use it at least once)
+
+Adds the provided [sites](https://botblock.org/api/docs#count) and the token to the internal HashMap.
+
 ### `addAuthToken(String, String)`
 > **Required**: Yes (You have to use it at least once)
 
