@@ -9,6 +9,13 @@ To get one, just call `new RequestHandler()`.
 RequestHandler handler = new RequestHandler();
 ```
 
+**Note**: Since [version 2.3.0](https://github.com/botblock/JavaBotBlockAPI/releases/tag/v2.3.0) does the RequestHandler use caching for different GET methods.  
+If you for some reason don't want to have caching enabled (which you should since it also acts as a rate-limit prevention) you can do the following when getting an instance of the RequestHandler:  
+```java
+// true means we disable the caching.
+RequestHandler handler = new RequestHandler(true);
+```
+
 ## Post Guild counts
 The RequestHandler offers different ways to post your guild counts.
 
@@ -74,7 +81,7 @@ Since Version 2.0.0 can you also receive either all bot lists or bot info from t
 Those methods don't require an instance of BotBlockAPI to be set.
 
 ### All botlists
-You can call `getBotlists()` to receive a JSONObject of all supported Botlists by BotBlock.org or `getBotlist(String)` to get one specific Botlist.
+You can call `getBotlists(String)` to receive a JSONObject of all supported Botlists by BotBlock.org or `getBotlist(String, Site|String)` to get one specific Botlist.
 
 #### Responses
 Here are the possible JSONObjects of both methods. The second method uses `lbots.org` as an example.
@@ -116,7 +123,8 @@ Here are the possible JSONObjects of both methods. The second method uses `lbots
 ```
 
 ### Complete Botinfo
-Calling `getBotInfo()` gives you the info of the bot from all botlists available on BotBlock as a JSONObject.  
+Calling `getAll(...)` gives you the info of the bot from all botlists available on BotBlock as a JSONObject.  
+You can provide the ShardManager, JDA instance or the Bot ID as String or long.
 A response could look like this:  
 ```json
 {
@@ -162,7 +170,7 @@ The response can look like this:
 ```
 
 ### Bot info from a single site
-You can use `getBotInfo(..., String)` to receive the info of a single botlist as JSONArray.  
+You can use `getBotInfo(..., Site|String)` to receive the info of a single botlist as JSONArray.  
 Similar to [`getBotlists(...)`](#bot-info-from-all-botlists) does it support ShardManager, JDA and the Bot ID.
 
 **Example response**:  
