@@ -23,27 +23,19 @@ You can also use `BotBlockAPI(Map, Integer)` to set a updateDelay for the auto-p
 The Builder is a internal class inside the BotBlockAPI to create an instance of BotBlockAPI easy and fast.  
 The class offers the following methods to use:
 
-#### Example
-```java
-BotBlockAPI api = new BotBlockAPI.Builder()
-    .addAuthToken("lbots.org", "MyT0k3N.1") // Add a site
-    .setUpdateInterval(5) // Set delay to 5 minutes
-    .build(); // Create the BotBlockAPI instance
-```
-
 ### `addAuthToken(Site, String)`
 > **Required**: Yes (You have to use it at least once)
 
-Adds the provided [sites](https://botblock.org/api/docs#count) and the token to the internal HashMap.
+Adds the provided [Site](https://github.com/botblock/JavaBotBlockAPI/blob/master/src/main/java/com/andre601/javabotblockapi/Site.java) and token to the HashMap.
 
 ### `addAuthToken(String, String)`
 > **Required**: Yes (You have to use it at least once)
 
-This method allows you to add the different [supported sites](https://botblock.org/api/docs#count) and their api tokens to the internal HashMap to use later.  
-You have to use this method at least once!
+Adds the provided Site and token to the HashMap.  
+A list of all supported sites can be found on the [API doc of BotBlock](https://botblock.org/api/docs#count)
 
 ### `setAuthTokens(HashMap<String, String>)`
-> **Required**: Yes (When you didn't use [`addAuthToken`](#addauthtoken) at least once.)
+> **Required**: Yes (When you didn't use [`addAuthToken(..., String)`](#addauthtokensite-string) at least once.)
 
 Similar to `addAuthToken` but instead directly sets the HashMap.  
 This will overwrite every previously set entry.
