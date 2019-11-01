@@ -6,6 +6,8 @@ It tries to cover common questions with the API and provide information about it
 **Classes**:
 - [[BotBlockAPI]]
 - [[RequestHandler]]
+- [[PostAction]]
+- [[GetAction]]
 
 **Additional pages**:
 - [Javadocs](https://docs.botblock.org/JavaBotBlockAPI/)
