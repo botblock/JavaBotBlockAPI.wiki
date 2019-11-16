@@ -1,6 +1,6 @@
 > ----
 > # DEPRECATED
-> This class and its methods are deprecated since version 3.0.0  
+> This class and its methods are deprecated since version 3.0.0 and will be removed in a later release.  
 > Please use either the [[GetAction]] or the [[PostAction]] class for GET or POST requests respectively!
 > 
 > ----
