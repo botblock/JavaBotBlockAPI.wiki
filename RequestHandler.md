@@ -1,3 +1,10 @@
+> ----
+> # DEPRECATED
+> This class and its methods are deprecated since version 3.0.0  
+> Please use either the [[GetAction]] or the [[PostAction]] class for GET or POST requests respectively!
+> 
+> ----
+
 The RequestHandler is used to post the guild counts or since Version 2.0.0 also get either the botlists or bot info from those Lists.
 
 Posting guild counts requires you to previously set an instance of [[BotBlockAPI]].
