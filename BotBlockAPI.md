@@ -1,5 +1,5 @@
 The BotBlockAPI is the essential class for loading botlist sites and their API tokens to then post the Guild counts.  
-Posting the guild counts is handled through the [[RequestHandler]].
+Posting the guild counts is handled through the [[PostAction]] class.
 
 ## Getting started
 To start, you have to load the sites and their API tokens. You can get the API token from the corresponding lists.  
