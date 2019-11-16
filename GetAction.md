@@ -48,7 +48,7 @@ The values of `username`, `discriminator`, `owners`, `server_count` and `invite`
 
 ## Get info from all bot lists.
 > You may want to only retrieve the info from a single bot list. For this should you use the [`getBotListInfo`](#get-info-from-a-specific-bot-list) method.  
-> The returned value may be null.
+> The returned values may be null.
 
 With `getBotListInfo(Long|String)` can you retrieve the bot's information from the different bot list.
 This method requires the ID of the bot as either Long or String.
@@ -140,7 +140,7 @@ The retrieved data is provided as `String`.
 
 ## Get all owners of the bot.
 > The returned value is calculated on the most common appearance of the bot on the different bot lists.  
-> The returned data may be empty.
+> The returned values may be empty.
 
 With the `getOwners(Long|String)` method can you retrieve a list of all owners of a bot.
 
