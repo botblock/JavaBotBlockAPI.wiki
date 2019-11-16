@@ -5,7 +5,7 @@ It tries to cover common questions with the API and provide information about it
 ## Pages
 **Classes**:
 - [[BotBlockAPI]]
-- [[RequestHandler]]
+- [[RequestHandler]] **(DEPRECATED)**
 - [[PostAction]]
 - [[GetAction]]
 
