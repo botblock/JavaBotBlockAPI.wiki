@@ -1,7 +1,7 @@
 [RequestHandler]: https://github.com/botblock/JavaBotBlockAPI/blob/master/src/main/java/com/andre601/javabotblockapi/RequestHandler.java
 [PostAction]: https://github.com/botblock/JavaBotBlockAPI/blob/master/src/main/java/com/andre601/javabotblockapi/requests/PostAction.java
 [GetAction]: https://github.com/botblock/JavaBotBlockAPI/blob/master/src/main/java/com/andre601/javabotblockapi/requests/GetAction.java
-[RatelimitedException]: https://github.com/botblock/JavaBotBlockAPI/blob/master/src/main/java/com/andre601/javabotblockapi/exceptions/RatelimitedException.java
+[RatelimitedExceptions]: https://github.com/botblock/JavaBotBlockAPI/blob/master/src/main/java/com/andre601/javabotblockapi/exceptions/RatelimitedException.java
 
 Version 3 (Just called v3) brought a lot of changes which will break the code of many people.  
 Old methods are still supported but will be removed in a later release.
