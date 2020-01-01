@@ -10,7 +10,6 @@ It tries to cover common questions with the API and provide information about it
 - [[GetAction]]
 
 **Additional pages**:
-- [[Migration|Migrate from v2 to v3]]
 - [Javadocs](https://docs.botblock.org/JavaBotBlockAPI/)
 - [BotBlock](https://botblock.org)
   - [API Docs](https://botblock.org/api/docs)
