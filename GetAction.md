@@ -79,7 +79,7 @@ The retrieved data is provided as `JSONArray` and may look like this:
 [
     {"data"},
     200
-}
+]
 ```
 `{"data"}` will be the JSON that the bot list returns and may look different for each entry.
 
