@@ -1,8 +1,30 @@
 The getAction class is used to retrieve values from a bot on the different Bot lists.
 
-> **NOTES**:
+> **NOTE**:
 > - The requests are cached for __2 minutes__ to avoid rate limits. You may disable it (see below) but it's not recommended.
-> - All methods either use String or Long.
+
+## Index
+- [Disable caching](#disable-caching)
+- [GET methods (Bot)](#get-methods-bot)
+  - [`getBotInfo(Long|String)`](#getbotinfo)
+  - [`getBotListInfo(Long|String)`](#getbotlistinfolongstring)
+  - [`getBotListInfo(Long|String, Site|String)`](#getbotlistinfolongstring-sitestring)
+  - [`getDiscriminator(Long|String)`](#getdiscriminatorlongstring)
+  - [`getGitHub(Long|String)`](#getgithublongstring)
+  - [`getInvite(Long|String)`](#getinvitelongstring)
+  - [`getLibrary(Long|String)`](#getlibrarylongstring)
+  - [`getName(Long|String)`](#getnamelongstring)
+  - [`getOwners(Long|String)`](#getownerslongstring)
+  - [`getPrefix(Long|String)`](#getprefixlongstring)
+  - [`getServerCount(Long|String)`](#getservercountlongstring)
+  - [`getSupportLink(Long|String)`](#getsupportlinklongstring)
+  - [`getWebsite(Long|String)`](#getwebsitelongstring)
+- [GET methods (Bot list)](#get-methods-bot-list)
+  - [`getBotList(String, Site|String)`](#getbotliststring-sitestring)
+  - [`getBotLists(String)`](#getbotlistsstring)
+  - [`getBotListFeatures(String, Site|String)`](#getbotlistfeaturesstring-sitestring)
+
+
 
 ## Disable caching
 All requests performed through this class are cached by default.  
@@ -14,13 +36,16 @@ GetAction get = new GetAction(true);
 
 We highly recommend to NOT disable caching as you may get rate limited without any proper delaying of the requests.
 
-## Get complete bot info
-> The returned values may be null.
+## GET methods (Bot)
 
-The `getBotInfo(Long|String)` method is used to retrieve the full bot information stored on the different bot lists.  
-This method requires the ID of the bot as either Long or String.
+### `getBotInfo(Long|String)`
+**Returns**: JSONObject
 
-The retrieved data is given as `JSONObject` and may look like this:  
+Retrieves the complete bot info.
+
+<details>
+  <summary>Example JSON (Click to open/close)</summary>
+
 ```json
 {
     "id": "123456789012345678",
@@ -31,124 +56,586 @@ The retrieved data is given as `JSONObject` and may look like this:
     ],
     "server_count": 100,
     "invite":"https://discordapp.com/oauth2/authorize?client_id=123456789012345678&scope=bot",
+    "prefix": "?",
+    "website": "https://mybot.com",
+    "github": "https://github.com/mybot/MyBot",
+    "support": "https://discord.gg/AbCdE9F",
+    "library": "JDA",
     "list_data": {
         "lbots.org": [
-            {"data"},
+            {"data": "Unique bot data"},
             200
         ],
         "botlist.space": [
-            {"data"},
+            {"data": "Unique bot data"},
             404
         ]
     }
 }
-```  
-`{"data"}` will be the JSON that the corresponding bot list returns and may look different for each entry.  
-The values of `username`, `discriminator`, `owners`, `server_count` and `invite` are based on the most common appearance on the different bot lists.
+```
+</details>
 
-## Get info from all bot lists.
-> You may want to only retrieve the info from a single bot list. For this should you use the [`getBotListInfo`](#get-info-from-a-specific-bot-list) method.  
-> The returned values may be null.
+### `getBotListInfo(Long|String)`
+**Returns**: JSONObject
 
-With `getBotListInfo(Long|String)` can you retrieve the bot's information from the different bot list.
-This method requires the ID of the bot as either Long or String.
+Retrieves the information of a bot from all bot lists.
 
-The retrieved data is given as `JSONObject` and may look like this:  
+<details>
+  <summary>Example JSON (Click to open/close)</summary>
+
 ```json
 {
     "lbots.org": [
-        {"data"},
+        {"data": "Unique bot data"},
         200
     ],
     "botlist.space": [
-        {"data"},
+        {"data": "Unique bot data"},
         404
     ]
 }
 ```
-`{"data"}` will be the JSON that the corresponding bot list returns and may look different for each entry.
+</details>
 
-## Get info from a specific bot list
-> The returned values may be null.
+### `getBotListInfo(Long|String, Site|String)`
+**Returns**: JSONArray
 
-Use the `getBotListInfo(Long|String, Site|String)` to retrieve the data of the bot from a single bot list.  
-This method requires the ID of the bot as either Long or String and the bot list as either Site enum or String.
+Retrieves the information of a bot on a specific bot list.
 
-The retrieved data is provided as `JSONArray` and may look like this:  
-```json
+<details>
+  <summary>Example JSON (Click to open/close)</summary>
+
+```
 [
-    {"data"},
+    {"data": "Unique bot data"},
     200
 ]
 ```
-`{"data"}` will be the JSON that the bot list returns and may look different for each entry.
+</details>
 
-## Get all supported bot lists
-> If may want to retrieve information of a single bot list. Use the [`getBotList`](#get-a-single-bot-list) method for this instead.
+### `getDiscriminator(Long|String)`
+**Returns**: String
 
-The `getBotLists(String)` method allows you to retrieve information about the different API methods (endpoints) the site (and therefore BotBlock) support.  
-This method requires a String for the caching.
+Retrieves the Discriminator of the bot.
 
-The retrieved data is provided as `JSONObject` and may look like this:  
+### `getGitHub(Long|String)`
+**Returns**: Possibly-null String
+
+Retrieves the GitHub link of the bot.
+
+### `getInvite(Long|String)`
+**Returns**: Possibly-null String
+
+Retrieves the OAuth Invite (Not Discord invite) of the bot.
+
+### `getLibrary(Long|String)`
+**Returns**: Possibly-null String
+
+Retrieves the used library of the bot.
+
+### `getName(Long|String)`
+**Return**: Possibly-null String
+
+Retrieves the name of the bot.
+
+### `getOwners(Long|String)`
+**Returns**: Possibly-empty ArrayList\<String>
+
+Retrieves the list of Bot Owners.
+
+### `getPrefix(Long|String)`
+**Returns**: Possibly-null String
+
+Retrieves the prefix of the bot.
+
+### `getServerCount(Long|String)`
+**Returns**: Possibly-null Integer
+
+Retrieves the server count of the bot.
+
+### `getSupportLong(Long|String)`
+**Returns**: Possibly-null String
+
+Retrieves the Support link (i.e. Discord invite) of the bot.
+
+### `getWebsite(Long|String)`
+**Returns**: Possibly-null String
+
+Retrieves the website link from the bot.
+
+## GET methods (Bot list)
+
+### `getBotList(String, Site|String)`
+**Returns**: JSONObject
+
+Retrieves the API information of a specific bot list.
+
+<details>
+  <summary>Example JSON (Click to open/close)</summary>
+
 ```json
 {
-    "botlist.space": {
-        "api_docs": "https://docs.botlist.space/",
-        "api_post": "https://api.botlist.space/v1/bots/:id",
-        "api_field": "server_count",
-        "api_shard_id": null,
-        "api_shard_count": null,
-        "api_shards": "shards",
-        "api_get": "https://api.botlist.space/v1/bots/:id"
-    },
-    "lbots.org": {
-        "api_docs": "https://lbots.org/api/docs",
-        "api_post": "https://lbots.org/api/v1/bots/:id/stats",
-        "api_field": "guild_count",
-        "api_shard_id": "shard_id",
-        "api_shard_count": "shard_count",
-        "api_shards": null,
-        "api_get": null
-    }
-}        
-```
-
-## Get a single bot list
-Use `getBotList(Site|String)` to retrieve API information of a single bot list.  
-This method requires a String used for the caching and either a Site enum or String.
-
-The retrieved data is provided as `JSONObject` and may look like this (Example with lbots.org):  
-```json
-{
+    "id": "lbots.org",
+    "added": 1549227235,
+    "name": "LBots",
+    "url": "https://lbots.org/",
+    "icon": "https://lbots.org/static/img/logo.png",
+    "language": "English",
+    "display": 1,
+    "defunct": 0,
+    "discord_only": 1,
+    "description": "A bot listing website that loves NSFW",
     "api_docs": "https://lbots.org/api/docs",
     "api_post": "https://lbots.org/api/v1/bots/:id/stats",
     "api_field": "guild_count",
     "api_shard_id": "shard_id",
     "api_shard_count": "shard_count",
     "api_shards": null,
-    "api_get": null
+    "api_get": null,
+    "api_all": null,
+    "view_bot": "https://lbots.org/bots/:id",
+    "bot_widget": null,
+    "content": null,
+    "owners": "Neko#0013 (367330084337745920)",
+    "discord": "https://discord.gg/EKv9k6p",
+    "features": [
+        {
+            "name": "Offers Paid Promotion",
+            "id": 21,
+            "display": 5,
+            "type": 1,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "HTML Long Description",
+            "id": 6,
+            "display": 4,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Custom Bot GitHub Link",
+            "id": 15,
+            "display": 3,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Custom Bot Support Link",
+            "id": 8,
+            "display": 3,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Custom Bot Website Link",
+            "id": 13,
+            "display": 3,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Discord Bot Support Link",
+            "id": 12,
+            "display": 3,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Has Voting",
+            "id": 2,
+            "display": 2,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Votes sent to Webhooks",
+            "id": 24,
+            "display": 2,
+            "type": 1,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Has Categories or Tags",
+            "id": 9,
+            "display": 0,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Has Mobile Support",
+            "id": 26,
+            "display": 0,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Has Search",
+            "id": 23,
+            "display": 0,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Requires Owner in Server",
+            "id": 25,
+            "display": 0,
+            "type": 1,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Server Count API",
+            "id": 3,
+            "display": 0,
+            "type": 0,
+            "description": null,
+            "value": 1
+        },
+        {
+            "name": "Has Ads on Site",
+            "id": 11,
+            "display": 5,
+            "type": 1,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Paid Access",
+            "id": 19,
+            "display": 5,
+            "type": 1,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Has Internationalisation Support",
+            "id": 27,
+            "display": 4,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Iframe Long Description",
+            "id": 5,
+            "display": 4,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Markdown Long Description",
+            "id": 4,
+            "display": 4,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Certified Bot Vanity URLs",
+            "id": 18,
+            "display": 3,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Custom Bot Donate Link",
+            "id": 14,
+            "display": 3,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Custom Bot Invite Link",
+            "id": 7,
+            "display": 3,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Vanity URLs for all",
+            "id": 20,
+            "display": 3,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Voting Data Exposed",
+            "id": 16,
+            "display": 2,
+            "type": 1,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Additional Bot Owners/Editors",
+            "id": 17,
+            "display": 0,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Has Certification Program",
+            "id": 10,
+            "display": 0,
+            "type": 0,
+            "description": null,
+            "value": 0
+        },
+        {
+            "name": "Has Widget",
+            "id": 22,
+            "display": 0,
+            "type": 0,
+            "description": null,
+            "value": 0
+        }
+    ]
 }
 ```
+</details>
 
-## Get the OAuth invite of the bot
-> The returned value is calculated on the most common appearance of the bot on the different bot lists.
+### `getBotLists(String)`
+**Returns**: JSONObject
 
-Use `getInvite(Long|String)` to retrieve the OAuth link used to invite the bot to your Discord.  
-This method requires the ID of the bot as either Long or String.
+Retrieves the API information of all bot lists (including defunct ones).
 
-The retrieved data is provided as `String`.
+### `getBotListFeatures(String, Site|String)`
+**Returns**: JSONArray
 
-## Get all owners of the bot.
-> The returned value is calculated on the most common appearance of the bot on the different bot lists.  
-> The returned values may be empty.
+Retrieves the features of a specific bot list.  
+The listed features can be positive but also negative.
 
-With the `getOwners(Long|String)` method can you retrieve a list of all owners of a bot.
+<details>
+  <summary>Example JSON (Click to open/close)</summary>
 
-The retrieved data is provided as `List<String>`.
-
-## Get the server count of the bot.
-> The returned value is calculated on the most common appearance of the bot on the different bot lists.  
-
-Use `getServerCount(Long|String)` to retrieve the server count of the bot listed on the bot lists.
-
-The retrieved data is provided as `Integer`.
+```json
+[
+    {
+        "name": "Offers Paid Promotion",
+        "id": 21,
+        "display": 5,
+        "type": 1,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "HTML Long Description",
+        "id": 6,
+        "display": 4,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Custom Bot GitHub Link",
+        "id": 15,
+        "display": 3,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Custom Bot Support Link",
+        "id": 8,
+        "display": 3,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Custom Bot Website Link",
+        "id": 13,
+        "display": 3,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Discord Bot Support Link",
+        "id": 12,
+        "display": 3,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Has Voting",
+        "id": 2,
+        "display": 2,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Votes sent to Webhooks",
+        "id": 24,
+        "display": 2,
+        "type": 1,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Has Categories or Tags",
+        "id": 9,
+        "display": 0,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Has Mobile Support",
+        "id": 26,
+        "display": 0,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Has Search",
+        "id": 23,
+        "display": 0,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Requires Owner in Server",
+        "id": 25,
+        "display": 0,
+        "type": 1,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Server Count API",
+        "id": 3,
+        "display": 0,
+        "type": 0,
+        "description": null,
+        "value": 1
+    },
+    {
+        "name": "Has Ads on Site",
+        "id": 11,
+        "display": 5,
+        "type": 1,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Paid Access",
+        "id": 19,
+        "display": 5,
+        "type": 1,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Has Internationalisation Support",
+        "id": 27,
+        "display": 4,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Iframe Long Description",
+        "id": 5,
+        "display": 4,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Markdown Long Description",
+        "id": 4,
+        "display": 4,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Certified Bot Vanity URLs",
+        "id": 18,
+        "display": 3,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Custom Bot Donate Link",
+        "id": 14,
+        "display": 3,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Custom Bot Invite Link",
+        "id": 7,
+        "display": 3,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Vanity URLs for all",
+        "id": 20,
+        "display": 3,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Voting Data Exposed",
+        "id": 16,
+        "display": 2,
+        "type": 1,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Additional Bot Owners/Editors",
+        "id": 17,
+        "display": 0,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Has Certification Program",
+        "id": 10,
+        "display": 0,
+        "type": 0,
+        "description": null,
+        "value": 0
+    },
+    {
+        "name": "Has Widget",
+        "id": 22,
+        "display": 0,
+        "type": 0,
+        "description": null,
+        "value": 0
+    }
+]
+```
+</details>
