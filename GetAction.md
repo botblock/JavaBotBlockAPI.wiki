@@ -1,4 +1,11 @@
-The getAction class is used to retrieve values from a bot on the different Bot lists.
+> ----
+> # Deprecated
+> This class is marked as deprecated since version 5.0.0!  
+> Use [[GetBotAction]] or [[GetListAction]] respectively.
+>
+> ----
+
+The GetAction class is used to retrieve values from a bot on the different Bot lists.
 
 > **NOTE**:
 > - The requests are cached for __2 minutes__ to avoid rate limits. You may disable it (see below) but it's not recommended.
