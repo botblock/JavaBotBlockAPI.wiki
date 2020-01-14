@@ -1,13 +1,20 @@
 ## Pages
 - [[Home]]
 
-**Classes**:
-- [[BotBlockAPI]]
-- [[RequestHandler]] **(DEPRECATED)**
-- [[PostAction]]
-- [[GetAction]]
+#### Methods
+- POST
+  - [[BotBlockAPI]]
+  - [[PostAction]]
+- GET
+  - [[GetBotAction]]
+  - [[GetListAction]]
 
-**Additional pages**:
+#### Deprecated
+- [[GetAction]]
+- [[RequestHandler]]
+
+#### Additional pages
 - [Javadocs](https://docs.botblock.org/JavaBotBlockAPI/)
+- [Dev Builds](https://ci.codemc.io/job/botblock/job/JavaBotBlockAPI/)
 - [BotBlock](https://botblock.org)
   - [API Docs](https://botblock.org/api/docs)
