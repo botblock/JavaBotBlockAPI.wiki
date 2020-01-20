@@ -56,8 +56,8 @@ If you only want to retrieve the information from the different bot lists, use [
     "support": "",
     "library": "",
     "list_data": {
-        "botlist" [
-            "unique data",
+        "botlist": [
+            {"json": "This JSON is unique for each bot list"},
             404
         ]
     }
