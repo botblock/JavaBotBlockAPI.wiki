@@ -28,7 +28,7 @@ The GetListAction allows to perform GET requests towards the `/api/lists` and `/
 
 ## Disable caching
 If you want to disable caching, will you need to add a boolean to the `GetListAction` constructor like this:  
-```json
+```java
 // "true" disables the internal caching.
 GetListAction getListAction = new GetListAction(true);
 ```
